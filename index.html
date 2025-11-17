@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>VoyageFlow — Interactive Travel Experience Simulator</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="appRoot" data-theme="sunset">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+          <span class="logo-glow">V</span>
+        </div>
+        <div class="brand-text">
+          <h1>VoyageFlow</h1>
+          <p class="tagline">Interactive Travel Experience Simulator</p>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="theme-info">
+          <span id="currentThemeLabel">Sunset Gold</span>
+        </div>
+        <button id="openSettings" class="icon-btn" title="Settings">⚙️</button>
+      </div>
+    </header>
+
+    <main class="pages">
+      <!-- PAGE 1: Registration -->
+      <section id="page1" class="page active">
+        <div class="center">
+          <div class="card hero-card stagger">
+            <h2>Create your account</h2>
+            <p class="lead">Sign up quickly to start simulating your perfect trip.</p>
+
+            <form id="regForm" class="form" novalidate>
+              <div class="row">
+                <label for="name">Full name</label>
+                <input id="name" type="text" placeholder="Your name" required />
+                <small class="error" data-for="name"></small>
+              </div>
+
+              <div class="row">
+                <label for="email">Email</label>
+                <input id="email" type="email" placeholder="you@domain.com" required />
+                <small class="error" data-for="email"></small>
+              </div>
+
+              <div class="row split">
+                <div>
+                  <label for="phone">Phone (10 digits)</label>
+                  <input id="phone" type="tel" maxlength="10" placeholder="9876543210" required />
+                  <small class="error" data-for="phone"></small>
+                </div>
+                <div>
+                  <label for="pin">PIN Code (6 digits)</label>
+                  <input id="pin" type="text" maxlength="6" placeholder="400001" required />
+                  <small class="error" data-for="pin"></small>
+                </div>
+              </div>
+
+              <div class="row">
+                <label for="notes">Why travel? (optional)</label>
+                <textarea id="notes" rows="3" placeholder="A short reason..."></textarea>
+              </div>
+
+              <div class="actions">
+                <button type="submit" class="btn primary">Submit & Continue</button>
+              </div>
+              <p class="muted">Static simulation — data stays local to your browser.</p>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 2: Blog / Destinations -->
+      <section id="page2" class="page">
+        <div class="center wide">
+          <div class="card stagger">
+            <h2>Discover Destinations</h2>
+            <p class="lead">Use tabs to jump to each curated mini-blog.</p>
+
+            <nav class="tabs" id="tabs">
+              <button class="tab" data-target="#sec-paris">Paris</button>
+              <button class="tab" data-target="#sec-tokyo">Tokyo</button>
+              <button class="tab" data-target="#sec-rome">Rome</button>
+              <button class="tab" data-target="#sec-dubai">Dubai</button>
+              <button class="tab" data-target="#sec-ny">New York</button>
+            </nav>
+
+            <div class="blog" id="blog">
+              <article id="sec-paris" class="travel-card">
+                <h3>Paris — City of Lights</h3>
+                <p>Romantic streets, world-class museums, cafés and unforgettable sunsets.</p>
+                <ul><li>Suggested stay: 4 days</li><li>Must-see: Eiffel Tower, Louvre</li></ul>
+              </article>
+
+              <article id="sec-tokyo" class="travel-card">
+                <h3>Tokyo — Neon & Tradition</h3>
+                <p>Futuristic cityscapes meet tranquil temples — a food lover's dream.</p>
+                <ul><li>Suggested stay: 5 days</li><li>Must-see: Shibuya, Asakusa</li></ul>
+              </article>
+
+              <article id="sec-rome" class="travel-card">
+                <h3>Rome — Eternal City</h3>
+                <p>History, art and pizza — experience ancient wonders and vibrant piazzas.</p>
+                <ul><li>Suggested stay: 3 days</li><li>Must-see: Colosseum, Vatican</li></ul>
+              </article>
+
+              <article id="sec-dubai" class="travel-card">
+                <h3>Dubai — Modern Marvels</h3>
+                <p>Iconic architecture, desert safaris and luxury shopping.</p>
+                <ul><li>Suggested stay: 3 days</li><li>Must-see: Burj Khalifa</li></ul>
+              </article>
+
+              <article id="sec-ny" class="travel-card">
+                <h3>New York — The City That Never Sleeps</h3>
+                <p>Theater, skyline views and cultural diversity — nonstop energy.</p>
+                <ul><li>Suggested stay: 4 days</li><li>Must-see: Central Park, Broadway</li></ul>
+              </article>
+            </div>
+
+            <div class="cta">
+              <button class="btn accent" data-next="page3">Go to Price Calculator →</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 3: Calculator -->
+      <section id="page3" class="page">
+        <div class="center">
+          <div class="card stagger">
+            <h2>Plan Your Trip — Price Calculator</h2>
+            <p class="lead">Pick travel, food & activities — total updates instantly.</p>
+
+            <form id="calcForm" class="calc-form">
+              <div class="calc-grid">
+                <fieldset class="calc-block">
+                  <legend>Travel Options</legend>
+                  <label class="option"><input type="checkbox" value="5000" data-label="Economy Flight — ₹5,000"><span>Economy Flight — ₹5,000</span></label>
+                  <label class="option"><input type="checkbox" value="12000" data-label="Premium Flight — ₹12,000"><span>Premium Flight — ₹12,000</span></label>
+                  <label class="option"><input type="checkbox" value="2500" data-label="Train — ₹2,500"><span>Train — ₹2,500</span></label>
+                </fieldset>
+
+                <fieldset class="calc-block">
+                  <legend>Food Packages</legend>
+                  <label class="option"><input type="checkbox" value="800" data-label="Local Food Pack — ₹800"><span>Local Food Pack — ₹800</span></label>
+                  <label class="option"><input type="checkbox" value="1800" data-label="Gourmet Pack — ₹1,800"><span>Gourmet Pack — ₹1,800</span></label>
+                </fieldset>
+
+                <fieldset class="calc-block">
+                  <legend>Activities</legend>
+                  <label class="option"><input type="checkbox" value="1500" data-label="City Tour — ₹1,500"><span>City Tour — ₹1,500</span></label>
+                  <label class="option"><input type="checkbox" value="3000" data-label="Adventure Package — ₹3,000"><span>Adventure Package — ₹3,000</span></label>
+                </fieldset>
+              </div>
+
+              <div class="total-row">
+                <div>
+                  <h3>Total</h3>
+                  <div id="totalAmount" class="total-amount">₹0</div>
+                </div>
+                <div class="calc-actions">
+                  <button type="button" id="resetCalc" class="btn">Reset</button>
+                  <button type="button" id="confirmCalc" class="btn primary">Confirm & Next</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 4: Confirmation -->
+      <section id="page4" class="page">
+        <div class="center">
+          <div class="card stagger">
+            <h2>Booking Simulated</h2>
+            <p class="lead">Thank you — your simulated booking is ready.</p>
+
+            <div id="summaryContent" class="summary muted">No selections yet.</div>
+
+            <div class="actions">
+              <button class="btn" id="startOver">Start Over</button>
+              <button class="btn accent" id="download">Download Summary</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- SETTINGS PANEL -->
+    <aside id="settingsPanel" class="settings-panel" aria-hidden="true">
+      <div class="settings-header">
+        <h3>Appearance</h3>
+        <button id="closeSettings" class="icon-btn">✖</button>
+      </div>
+
+      <div class="settings-body">
+        <label>Theme</label>
+        <select id="themeSelect">
+          <option value="sunset">Sunset Gold (default)</option>
+          <option value="ocean">Oceanic Neon</option>
+          <option value="mint">Mint Breeze</option>
+          <option value="royal">Royal Blue</option>
+          <option value="darkcyber">Dark Cyber</option>
+        </select>
+
+        <label>Brightness <span id="brightnessLabel">100%</span></label>
+        <input id="brightness" type="range" min="60" max="140" value="100">
+
+        <label>Card Blur</label>
+        <input id="blur" type="range" min="0" max="20" value="8">
+
+        <label>Accent Color</label>
+        <input id="accentColor" type="color" value="#ffb570">
+
+        <label>Font Style</label>
+        <select id="fontSelect">
+          <option value="system">System UI</option>
+          <option value="rounded">Rounded</option>
+          <option value="serif">Serif</option>
+        </select>
+
+        <label>Animations</label>
+        <input id="animToggle" type="checkbox" checked>
+
+        <div class="settings-actions">
+          <button id="resetTheme" class="btn">Reset</button>
+          <button id="saveTheme" class="btn primary">Save</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MODAL -->
+    <div id="modalOverlay" class="modal-overlay hidden" aria-hidden="true">
+      <div class="modal" role="dialog" aria-modal="true">
+        <button id="modalClose" class="modal-close" aria-label="Close">&times;</button>
+        <h3 id="modalTitle">Title</h3>
+        <p id="modalMessage"></p>
+        <div class="modal-actions">
+          <button id="modalOk" class="btn primary">OK</button>
+        </div>
+      </div>
+    </div>
+
+    <footer class="site-footer">
+      <small>Built for CSET 382 — VoyageFlow • <span id="year"></span></small>
+    </footer>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
